@@ -8,8 +8,8 @@ refinedarchitect {
 
 }
 
-val minecraftVersion: String by project
-val currentChangelog: String by project
+val minecraftVersion = providers.gradleProperty("minecraftVersion").get()
+val currentChangelog = providers.gradleProperty("currentChangelog").get()
 
 publishMods {
     changelog = currentChangelog
