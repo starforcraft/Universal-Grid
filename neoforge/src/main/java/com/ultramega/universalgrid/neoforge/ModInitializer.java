@@ -3,10 +3,7 @@ package com.ultramega.universalgrid.neoforge;
 import com.ultramega.universalgrid.common.AbstractModInitializer;
 import com.ultramega.universalgrid.common.ContentIds;
 import com.ultramega.universalgrid.common.PlatformProxy;
-import com.ultramega.universalgrid.common.packet.c2s.SetCursorPosStackPacket;
-import com.ultramega.universalgrid.common.packet.c2s.UpdateDisabledSlotPacket;
 import com.ultramega.universalgrid.common.packet.c2s.UseUniversalGridOnServerPacket;
-import com.ultramega.universalgrid.common.packet.s2c.SetCursorPosWindowPacket;
 import com.ultramega.universalgrid.common.packet.s2c.SetDisabledSlotPacket;
 import com.ultramega.universalgrid.common.packet.s2c.UseUniversalGridOnClientPacket;
 import com.ultramega.universalgrid.common.registry.CreativeModeTabItems;
@@ -21,7 +18,6 @@ import com.refinedmods.refinedstorage.neoforge.support.energy.ItemAccessEnergyIt
 
 import java.util.function.Supplier;
 
-import net.minecraft.core.component.DataComponentType;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.network.protocol.common.custom.CustomPacketPayload;
@@ -52,12 +48,11 @@ import static com.ultramega.universalgrid.common.UniversalGridIdentifierUtil.MOD
 public class ModInitializer extends AbstractModInitializer {
     private final DeferredRegister<Item> itemRegistry =
         DeferredRegister.create(BuiltInRegistries.ITEM, MOD_ID);
-    private final DeferredRegister<DataComponentType<?>> dataComponentTypeRegistry =
-        DeferredRegister.create(BuiltInRegistries.DATA_COMPONENT_TYPE, MOD_ID);
 
     public ModInitializer(final IEventBus eventBus, final ModContainer modContainer) {
         final ConfigImpl config = new ConfigImpl();
         modContainer.registerConfig(ModConfig.Type.COMMON, config.getSpec());
+        modContainer.registerConfig(ModConfig.Type.CLIENT, config.getClientSpec());
         PlatformProxy.setConfigProvider(() -> config);
         PlatformProxy.loadPlatform(new PlatformImpl());
         if (FMLEnvironment.getDist() == Dist.CLIENT) {
@@ -74,7 +69,6 @@ public class ModInitializer extends AbstractModInitializer {
 
     private void registerContent(final IEventBus eventBus) {
         this.registerItems(eventBus);
-        this.registerDataComponents(eventBus);
     }
 
     private void registerItems(final IEventBus eventBus) {
@@ -107,12 +101,6 @@ public class ModInitializer extends AbstractModInitializer {
         );
     }
 
-    private void registerDataComponents(final IEventBus eventBus) {
-        final RegistryCallback<DataComponentType<?>> callback = new ForgeRegistryCallback<>(this.dataComponentTypeRegistry);
-        this.registerDataComponents(callback);
-        this.dataComponentTypeRegistry.register(eventBus);
-    }
-
     private void registerCapabilities(final RegisterCapabilitiesEvent event) {
         this.registerEnergyItemProviders(event);
     }
@@ -120,26 +108,11 @@ public class ModInitializer extends AbstractModInitializer {
     private void registerPackets(final RegisterPayloadHandlersEvent event) {
         final PayloadRegistrar registrar = event.registrar(MOD_ID);
         registrar.playToServer(
-            SetCursorPosStackPacket.PACKET_TYPE,
-            SetCursorPosStackPacket.STREAM_CODEC,
-            wrapHandler(SetCursorPosStackPacket::handle)
-        );
-        registrar.playToServer(
-            UpdateDisabledSlotPacket.PACKET_TYPE,
-            UpdateDisabledSlotPacket.STREAM_CODEC,
-            wrapHandler(UpdateDisabledSlotPacket::handle)
-        );
-        registrar.playToServer(
             UseUniversalGridOnServerPacket.PACKET_TYPE,
             UseUniversalGridOnServerPacket.STREAM_CODEC,
             wrapHandler(UseUniversalGridOnServerPacket::handle)
         );
 
-        registrar.playToClient(
-            SetCursorPosWindowPacket.PACKET_TYPE,
-            SetCursorPosWindowPacket.STREAM_CODEC,
-            wrapHandler(SetCursorPosWindowPacket::handle)
-        );
         registrar.playToClient(
             SetDisabledSlotPacket.PACKET_TYPE,
             SetDisabledSlotPacket.STREAM_CODEC,

@@ -11,5 +11,7 @@ public interface Config {
         GridTypes getGridType();
 
         void setGridType(GridTypes gridType);
+
+        boolean isKeepSearchText();
     }
 }

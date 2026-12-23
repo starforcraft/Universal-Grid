@@ -1,14 +1,14 @@
 package com.ultramega.universalgrid.common.mixin;
 
 import com.ultramega.universalgrid.common.ClientUtils;
-import com.ultramega.universalgrid.common.PlatformProxy;
 import com.ultramega.universalgrid.common.gui.view.GridTypes;
 import com.ultramega.universalgrid.common.interfaces.MixinDisabledSlot;
 import com.ultramega.universalgrid.common.interfaces.MixinGridType;
 
 import com.refinedmods.refinedstorage.common.api.support.slotreference.PlayerSlotReference;
+import com.refinedmods.refinedstorage.common.autocrafting.monitor.WirelessAutocraftingMonitorContainerMenu;
 import com.refinedmods.refinedstorage.common.support.AbstractBaseContainerMenu;
-import com.refinedmods.refinedstorage.common.support.packet.c2s.C2SPackets;
+import com.refinedmods.refinedstorage.quartzarsenal.common.wirelesscraftinggrid.WirelessCraftingGridContainerMenu;
 
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.inventory.AbstractContainerMenu;
@@ -43,20 +43,22 @@ public abstract class MixinAbstractBaseContainerMenu extends AbstractContainerMe
     @Unique
     @Override
     public GridTypes universalgrid$getGridType() {
-        return PlatformProxy.getConfig().getWirelessUniversalGrid().getGridType();
+        // Derived from the opened menu instead of the config, as the config already changes before the new screen is opened
+        final Object menu = this;
+        if (menu instanceof WirelessCraftingGridContainerMenu) {
+            return GridTypes.WIRELESS_CRAFTING_GRID;
+        }
+        if (menu instanceof WirelessAutocraftingMonitorContainerMenu) {
+            return GridTypes.WIRELESS_AUTOCRAFTING_MONITOR;
+        }
+        return GridTypes.WIRELESS_GRID;
     }
 
     @Unique
     @Override
     public void universalgrid$setGridType(final GridTypes gridType, @Nullable final Player player) {
         if (player != null && player.level().isClientSide() && this.disabledSlot != null) {
-            PlatformProxy.getConfig().getWirelessUniversalGrid().setGridType(gridType);
-
-            // Save cursor position
-            ClientUtils.updateCursorPos(this.disabledSlot, gridType);
-
-            // Re-open screen with new grid type (the old screen/container menu will automatically be closed)
-            C2SPackets.sendUseSlotReferencedItem(this.disabledSlot);
+            ClientUtils.openGridType(player, this.disabledSlot, gridType);
         }
     }
 }

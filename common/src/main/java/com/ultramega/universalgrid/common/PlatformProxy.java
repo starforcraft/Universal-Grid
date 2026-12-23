@@ -1,13 +1,9 @@
 package com.ultramega.universalgrid.common;
 
-import com.ultramega.universalgrid.common.registry.DataComponents;
-import com.ultramega.universalgrid.common.wirelessuniversalgrid.WirelessUniversalGridState;
-
 import java.util.function.Supplier;
 
 import net.minecraft.client.gui.GuiGraphicsExtractor;
 import net.minecraft.client.gui.navigation.ScreenRectangle;
-import net.minecraft.world.item.ItemStack;
 import org.jspecify.annotations.Nullable;
 
 import static java.util.Objects.requireNonNull;
@@ -33,13 +29,6 @@ public class PlatformProxy implements Platform {
 
     public static Config getConfig() {
         return requireNonNull(configProvider, "Config isn't loaded yet").get();
-    }
-
-    public static void setWirelessUniversalGridState(final ItemStack stack, final int cursorX, final int cursorY, final boolean applyCursorPos) {
-        stack.set(
-            DataComponents.INSTANCE.getWirelessUniversalGridState(),
-            new WirelessUniversalGridState(cursorX, cursorY, applyCursorPos)
-        );
     }
 
     @Override

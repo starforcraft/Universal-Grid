@@ -3,13 +3,11 @@ package com.ultramega.universalgrid.common;
 import com.ultramega.universalgrid.common.gui.view.GridTypes;
 import com.ultramega.universalgrid.common.mixin.AccessorRefinedStorageApiImpl;
 import com.ultramega.universalgrid.common.mixin.InvokerRefinedStorageApiProxy;
-import com.ultramega.universalgrid.common.packet.c2s.UseUniversalGridOnServerPacket;
 import com.ultramega.universalgrid.common.radialmenu.GridSelectionOverlay;
 import com.ultramega.universalgrid.common.registry.Items;
 import com.ultramega.universalgrid.common.registry.KeyMappings;
 import com.ultramega.universalgrid.common.wirelessuniversalgrid.WirelessUniversalGridItem;
 
-import com.refinedmods.refinedstorage.common.Platform;
 import com.refinedmods.refinedstorage.common.api.RefinedStorageApi;
 import com.refinedmods.refinedstorage.common.api.support.slotreference.PlayerSlotReference;
 
@@ -23,7 +21,6 @@ import net.minecraft.util.Util;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.Item;
-import net.minecraft.world.item.ItemStack;
 import org.jspecify.annotations.Nullable;
 
 public abstract class AbstractClientModInitializer {
@@ -52,7 +49,7 @@ public abstract class AbstractClientModInitializer {
                 && (hand == InteractionHand.OFF_HAND || slot.isDisabled(player.getInventory().getSelectedSlot()))
                 && (!useKey.isDown() || (player.isUsingItem() && player.getUsedItemHand() == hand)),
             () -> gridItem.useOnClient(player.level(), slot.get(player), slot),
-            gridType -> openGridType(player, slot, gridType)
+            gridType -> ClientUtils.openGridType(player, slot, gridType)
         );
     }
 
@@ -60,6 +57,10 @@ public abstract class AbstractClientModInitializer {
         final Minecraft mc = Minecraft.getInstance();
         final KeyMapping key = KeyMappings.INSTANCE.getOpenWirelessUniversalGrid();
         final Player player = mc.player;
+
+        if (mc.screen == null) {
+            GridSearchText.clear();
+        }
 
         final boolean inGame = mc.screen == null && mc.getOverlay() == null && mc.isWindowActive();
         if (!inGame || player == null) {
@@ -130,14 +131,8 @@ public abstract class AbstractClientModInitializer {
             final Set<Item> validItems = Set.of(Items.INSTANCE.getWirelessUniversalGrid(), Items.INSTANCE.getCreativeWirelessUniversalGrid());
 
             accessor.getPlayerSlotReferenceProvider().findForUse(player, (Item) validItems.toArray()[0], validItems)
-                .ifPresent(slot -> openGridType(player, slot, gridType));
+                .ifPresent(slot -> ClientUtils.openGridType(player, slot, gridType));
         }
-    }
-
-    private static void openGridType(final Player player, final PlayerSlotReference slot, final GridTypes gridType) {
-        final ItemStack grid = slot.get(player);
-        PlatformProxy.getConfig().getWirelessUniversalGrid().setGridType(gridType);
-        Platform.INSTANCE.sendPacketToServer(new UseUniversalGridOnServerPacket(grid, slot, gridType));
     }
 
     private record GridPress(KeyMapping key,

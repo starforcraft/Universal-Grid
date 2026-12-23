@@ -2,7 +2,6 @@ package com.ultramega.universalgrid.fabric;
 
 import com.ultramega.universalgrid.common.AbstractClientModInitializer;
 import com.ultramega.universalgrid.common.ContentNames;
-import com.ultramega.universalgrid.common.packet.s2c.SetCursorPosWindowPacket;
 import com.ultramega.universalgrid.common.packet.s2c.SetDisabledSlotPacket;
 import com.ultramega.universalgrid.common.packet.s2c.UseUniversalGridOnClientPacket;
 import com.ultramega.universalgrid.common.radialmenu.GridSelectionOverlay;
@@ -49,10 +48,6 @@ public class ClientModInitializerImpl extends AbstractClientModInitializer imple
     }
 
     private void registerPacketHandlers() {
-        ClientPlayNetworking.registerGlobalReceiver(
-            SetCursorPosWindowPacket.PACKET_TYPE,
-            wrapHandler(SetCursorPosWindowPacket::handle)
-        );
         ClientPlayNetworking.registerGlobalReceiver(
             SetDisabledSlotPacket.PACKET_TYPE,
             wrapHandler(SetDisabledSlotPacket::handle)

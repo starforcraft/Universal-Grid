@@ -3,10 +3,7 @@ package com.ultramega.universalgrid.fabric;
 import com.ultramega.universalgrid.common.AbstractModInitializer;
 import com.ultramega.universalgrid.common.ContentIds;
 import com.ultramega.universalgrid.common.PlatformProxy;
-import com.ultramega.universalgrid.common.packet.c2s.SetCursorPosStackPacket;
-import com.ultramega.universalgrid.common.packet.c2s.UpdateDisabledSlotPacket;
 import com.ultramega.universalgrid.common.packet.c2s.UseUniversalGridOnServerPacket;
-import com.ultramega.universalgrid.common.packet.s2c.SetCursorPosWindowPacket;
 import com.ultramega.universalgrid.common.packet.s2c.SetDisabledSlotPacket;
 import com.ultramega.universalgrid.common.packet.s2c.UseUniversalGridOnClientPacket;
 import com.ultramega.universalgrid.common.registry.CreativeModeTabItems;
@@ -53,7 +50,6 @@ public class ModInitializerImpl extends AbstractModInitializer implements Refine
     private void registerContent(final RefinedStorageApi refinedStorageApi) {
         final DirectRegistryCallback<Item> itemRegistryCallback = new DirectRegistryCallback<>(BuiltInRegistries.ITEM);
         this.registerCustomItems(itemRegistryCallback, refinedStorageApi);
-        this.registerDataComponents(new DirectRegistryCallback<>(BuiltInRegistries.DATA_COMPONENT_TYPE));
     }
 
     private void registerCustomItems(final RegistryCallback<Item> callback,
@@ -87,24 +83,13 @@ public class ModInitializerImpl extends AbstractModInitializer implements Refine
     }
 
     private void registerPackets() {
-        PayloadTypeRegistry.serverboundPlay().register(SetCursorPosStackPacket.PACKET_TYPE, SetCursorPosStackPacket.STREAM_CODEC);
-        PayloadTypeRegistry.serverboundPlay().register(UpdateDisabledSlotPacket.PACKET_TYPE, UpdateDisabledSlotPacket.STREAM_CODEC);
         PayloadTypeRegistry.serverboundPlay().register(UseUniversalGridOnServerPacket.PACKET_TYPE, UseUniversalGridOnServerPacket.STREAM_CODEC);
 
-        PayloadTypeRegistry.clientboundPlay().register(SetCursorPosWindowPacket.PACKET_TYPE, SetCursorPosWindowPacket.STREAM_CODEC);
         PayloadTypeRegistry.clientboundPlay().register(SetDisabledSlotPacket.PACKET_TYPE, SetDisabledSlotPacket.STREAM_CODEC);
         PayloadTypeRegistry.clientboundPlay().register(UseUniversalGridOnClientPacket.PACKET_TYPE, UseUniversalGridOnClientPacket.STREAM_CODEC);
     }
 
     private void registerPacketHandlers() {
-        ServerPlayNetworking.registerGlobalReceiver(
-            SetCursorPosStackPacket.PACKET_TYPE,
-            wrapHandler(SetCursorPosStackPacket::handle)
-        );
-        ServerPlayNetworking.registerGlobalReceiver(
-            UpdateDisabledSlotPacket.PACKET_TYPE,
-            wrapHandler(UpdateDisabledSlotPacket::handle)
-        );
         ServerPlayNetworking.registerGlobalReceiver(
             UseUniversalGridOnServerPacket.PACKET_TYPE,
             wrapHandler(UseUniversalGridOnServerPacket::handle)

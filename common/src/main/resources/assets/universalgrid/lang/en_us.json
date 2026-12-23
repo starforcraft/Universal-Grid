@@ -8,11 +8,15 @@
   "universalgrid.configuration.title": "Universal Grid Configuration",
   "universalgrid.configuration.section.universalgrid.common.toml": "Universal Grid Configuration",
   "universalgrid.configuration.section.universalgrid.common.toml.title": "Universal Grid Configuration",
+  "universalgrid.configuration.section.universalgrid.client.toml": "Universal Grid Client Configuration",
+  "universalgrid.configuration.section.universalgrid.client.toml.title": "Universal Grid Client Configuration",
   "gui.universalgrid.grid.grid_type": "Grid Type",
   "text.autoconfig.universalgrid.option.wirelessUniversalGrid": "Wireless Universal Grid",
   "text.autoconfig.universalgrid.option.wirelessUniversalGrid.tooltip": "Configuration for the Wireless Universal Grid.",
   "text.autoconfig.universalgrid.option.wirelessUniversalGrid.energyCapacity": "Energy capacity",
   "text.autoconfig.universalgrid.option.wirelessUniversalGrid.energyCapacity.tooltip": "The energy capacity of the Wireless Universal Grid.",
   "text.autoconfig.universalgrid.option.wirelessUniversalGrid.gridType": "Grid Type",
-  "text.autoconfig.universalgrid.option.wirelessUniversalGrid.gridType.tooltip": "The selected grid type of the Wireless Universal Grid."
+  "text.autoconfig.universalgrid.option.wirelessUniversalGrid.gridType.tooltip": "The selected grid type of the Wireless Universal Grid.",
+  "text.autoconfig.universalgrid.option.wirelessUniversalGrid.keepSearchText": "Keep search text",
+  "text.autoconfig.universalgrid.option.wirelessUniversalGrid.keepSearchText.tooltip": "Whether the search text is kept when switching between the grid types of the Wireless Universal Grid."
 }

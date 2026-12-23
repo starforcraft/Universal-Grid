@@ -115,14 +115,18 @@ public abstract class MixinAbstractBaseScreen<T extends AbstractContainerMenu> e
             Minecraft.getInstance().getSoundManager().play(SimpleSoundInstance.forUI(SoundEvents.UI_BUTTON_CLICK, 1.0F));
 
             final GridTypes gridType = GridTypes.values()[hoveringTab];
-            ((MixinGridType) this.getMenu()).universalgrid$setGridType(gridType, Minecraft.getInstance().player);
+            final MixinGridType gridMenu = (MixinGridType) this.getMenu();
+            if (gridType != gridMenu.universalgrid$getGridType()) {
+                gridMenu.universalgrid$setGridType(gridType, Minecraft.getInstance().player);
+            }
             cir.setReturnValue(true);
         }
     }
 
     @Override
     public boolean keyPressed(final KeyEvent event) {
-        if (KeyMappings.INSTANCE.getSwitchWirelessUniversalGridType() != null
+        if (this.universalgrid$hasGridTabs()
+            && KeyMappings.INSTANCE.getSwitchWirelessUniversalGridType() != null
             && Platform.INSTANCE.isKeyDown(KeyMappings.INSTANCE.getSwitchWirelessUniversalGridType())) {
             Minecraft.getInstance().getSoundManager().play(SimpleSoundInstance.forUI(SoundEvents.UI_BUTTON_CLICK, 1.0F));
 

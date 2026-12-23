@@ -2,35 +2,24 @@ package com.ultramega.universalgrid.common;
 
 import com.ultramega.universalgrid.common.gui.view.GridTypes;
 import com.ultramega.universalgrid.common.interfaces.MixinDisabledSlot;
-import com.ultramega.universalgrid.common.packet.c2s.SetCursorPosStackPacket;
+import com.ultramega.universalgrid.common.packet.c2s.UseUniversalGridOnServerPacket;
 import com.ultramega.universalgrid.common.registry.Items;
 
+import com.refinedmods.refinedstorage.common.Platform;
 import com.refinedmods.refinedstorage.common.api.support.slotreference.PlayerSlotReference;
 import com.refinedmods.refinedstorage.common.support.AbstractBaseContainerMenu;
 
-import net.minecraft.client.Minecraft;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ItemStack;
 import org.jspecify.annotations.Nullable;
-import org.lwjgl.glfw.GLFW;
 
 public class ClientUtils {
     private ClientUtils() {
     }
 
-    public static void updateCursorPos(final PlayerSlotReference gridSlot, final GridTypes gridType) {
-        final double[] x = new double[1];
-        final double[] y = new double[1];
-
-        GLFW.glfwGetCursorPos(Minecraft.getInstance().getWindow().handle(), x, y);
-
+    public static void openGridType(final Player player, final PlayerSlotReference gridSlot, final GridTypes gridType) {
         PlatformProxy.getConfig().getWirelessUniversalGrid().setGridType(gridType);
-
-        com.refinedmods.refinedstorage.common.Platform.INSTANCE.sendPacketToServer(new SetCursorPosStackPacket(
-            gridSlot,
-            (int) Math.round(x[0]),
-            (int) Math.round(y[0]),
-            true));
+        Platform.INSTANCE.sendPacketToServer(new UseUniversalGridOnServerPacket(gridSlot.get(player), gridSlot, gridType));
     }
 
     public static boolean isUniversalGrid(final AbstractBaseContainerMenu menu, @Nullable final Player player) {

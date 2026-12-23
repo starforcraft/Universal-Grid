@@ -10,10 +10,12 @@
     "MixinWirelessAutocraftingMonitorExtendedMenuProvider",
     "MixinWirelessAutocraftingMonitorItem",
     "AccessorRefinedStorageApiImpl",
-    "InvokerRefinedStorageApiProxy"
+    "InvokerRefinedStorageApiProxy",
+    "MixinServerPlayer"
   ],
   "client": [
     "MixinAbstractBaseScreen",
+    "MixinAbstractGridContainerMenu",
     "MixinAbstractStretchingScreen",
     "MixinAutocraftingMonitorScreen",
     "AccessorGuiGraphicsExtractor"

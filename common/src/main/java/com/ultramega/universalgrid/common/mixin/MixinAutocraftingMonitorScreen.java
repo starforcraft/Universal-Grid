@@ -1,9 +1,7 @@
 package com.ultramega.universalgrid.common.mixin;
 
 import com.ultramega.universalgrid.common.interfaces.MixinTabRenderer;
-import com.ultramega.universalgrid.common.packet.c2s.UpdateDisabledSlotPacket;
 
-import com.refinedmods.refinedstorage.common.Platform;
 import com.refinedmods.refinedstorage.common.autocrafting.monitor.AbstractAutocraftingMonitorContainerMenu;
 import com.refinedmods.refinedstorage.common.autocrafting.monitor.AutocraftingMonitorScreen;
 import com.refinedmods.refinedstorage.common.support.AbstractBaseScreen;
@@ -24,11 +22,6 @@ public abstract class MixinAutocraftingMonitorScreen extends AbstractBaseScreen<
                                              final int width,
                                              final int height) {
         super(menu, playerInventory, title, width, height);
-    }
-
-    @Inject(method = "init", at = @At("TAIL"))
-    public void init(final CallbackInfo ci) {
-        Platform.INSTANCE.sendPacketToServer(new UpdateDisabledSlotPacket());
     }
 
     @Override

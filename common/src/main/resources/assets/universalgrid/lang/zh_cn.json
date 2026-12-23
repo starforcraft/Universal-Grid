@@ -8,11 +8,15 @@
   "universalgrid.configuration.title": "通用终端配置",
   "universalgrid.configuration.section.universalgrid.common.toml": "通用终端配置",
   "universalgrid.configuration.section.universalgrid.common.toml.title": "通用终端配置",
+  "universalgrid.configuration.section.universalgrid.client.toml": "通用终端客户端配置",
+  "universalgrid.configuration.section.universalgrid.client.toml.title": "通用终端客户端配置",
   "gui.universalgrid.grid.grid_type": "终端类型",
   "text.autoconfig.universalgrid.option.wirelessUniversalGrid": "无线通用终端",
   "text.autoconfig.universalgrid.option.wirelessUniversalGrid.tooltip": "无线通用终端配置。",
   "text.autoconfig.universalgrid.option.wirelessUniversalGrid.energyCapacity": "能量容量",
   "text.autoconfig.universalgrid.option.wirelessUniversalGrid.energyCapacity.tooltip": "无线通用终端的能量容量。",
   "text.autoconfig.universalgrid.option.wirelessUniversalGrid.gridType": "终端种类",
-  "text.autoconfig.universalgrid.option.wirelessUniversalGrid.gridType.tooltip": "选择的无线通用终端种类。"
+  "text.autoconfig.universalgrid.option.wirelessUniversalGrid.gridType.tooltip": "选择的无线通用终端种类。",
+  "text.autoconfig.universalgrid.option.wirelessUniversalGrid.keepSearchText": "保留搜索文本",
+  "text.autoconfig.universalgrid.option.wirelessUniversalGrid.keepSearchText.tooltip": "切换无线通用终端的终端种类时是否保留搜索文本。"
 }

@@ -8,11 +8,15 @@
   "universalgrid.configuration.title": "Configuration de la Grille universelle",
   "universalgrid.configuration.section.universalgrid.common.toml": "Configuration de la Grille universelle",
   "universalgrid.configuration.section.universalgrid.common.toml.title": "Configuration de la Grille universelle",
+  "universalgrid.configuration.section.universalgrid.client.toml": "Configuration client de la Grille universelle",
+  "universalgrid.configuration.section.universalgrid.client.toml.title": "Configuration client de la Grille universelle",
   "gui.universalgrid.grid.grid_type": "Type de Grille",
   "text.autoconfig.universalgrid.option.wirelessUniversalGrid": "Grille universelle sans fil",
   "text.autoconfig.universalgrid.option.wirelessUniversalGrid.tooltip": "Configuration de la Grille universelle sans fil.",
   "text.autoconfig.universalgrid.option.wirelessUniversalGrid.energyCapacity": "Capacité d'énergie",
   "text.autoconfig.universalgrid.option.wirelessUniversalGrid.energyCapacity.tooltip": "La capacité d'énergie de la Grille universelle sans fil.",
   "text.autoconfig.universalgrid.option.wirelessUniversalGrid.gridType": "Type de Grille",
-  "text.autoconfig.universalgrid.option.wirelessUniversalGrid.gridType.tooltip": "Le type de Grille de la Grille universelle sans fil."
+  "text.autoconfig.universalgrid.option.wirelessUniversalGrid.gridType.tooltip": "Le type de Grille de la Grille universelle sans fil.",
+  "text.autoconfig.universalgrid.option.wirelessUniversalGrid.keepSearchText": "Conserver le texte de recherche",
+  "text.autoconfig.universalgrid.option.wirelessUniversalGrid.keepSearchText.tooltip": "Indique si le texte de recherche est conservé lors du changement de type de Grille de la Grille universelle sans fil."
 }

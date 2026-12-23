@@ -8,11 +8,15 @@
   "universalgrid.configuration.title": "Configuração da Grade Universal",
   "universalgrid.configuration.section.universalgrid.common.toml": "Configuração da Grade Universal",
   "universalgrid.configuration.section.universalgrid.common.toml.title": "Configuração da Grade Universal",
+  "universalgrid.configuration.section.universalgrid.client.toml": "Configuração do cliente da Grade Universal",
+  "universalgrid.configuration.section.universalgrid.client.toml.title": "Configuração do cliente da Grade Universal",
   "gui.universalgrid.grid.grid_type": "Tipo de Grade",
   "text.autoconfig.universalgrid.option.wirelessUniversalGrid": "Grade Universal Sem Fio",
   "text.autoconfig.universalgrid.option.wirelessUniversalGrid.tooltip": "Configuração para a Grade Universal Sem Fio.",
   "text.autoconfig.universalgrid.option.wirelessUniversalGrid.energyCapacity": "Capacidade de energia",
   "text.autoconfig.universalgrid.option.wirelessUniversalGrid.energyCapacity.tooltip": "A capacidade de energia da Grade Universal Sem Fio.",
   "text.autoconfig.universalgrid.option.wirelessUniversalGrid.gridType": "Tipo de Grade",
-  "text.autoconfig.universalgrid.option.wirelessUniversalGrid.gridType.tooltip": "O tipo de grade selecionado da Grade Universal Sem Fio."
+  "text.autoconfig.universalgrid.option.wirelessUniversalGrid.gridType.tooltip": "O tipo de grade selecionado da Grade Universal Sem Fio.",
+  "text.autoconfig.universalgrid.option.wirelessUniversalGrid.keepSearchText": "Manter texto de pesquisa",
+  "text.autoconfig.universalgrid.option.wirelessUniversalGrid.keepSearchText.tooltip": "Se o texto de pesquisa é mantido ao alternar entre os tipos de grade da Grade Universal Sem Fio."
 }

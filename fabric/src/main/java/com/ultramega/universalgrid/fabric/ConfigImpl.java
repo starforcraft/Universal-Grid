@@ -27,6 +27,7 @@ public class ConfigImpl implements ConfigData, Config {
     private static class WirelessUniversalGridEntryEntryImpl implements WirelessUniversalGridEntry {
         private long energyCapacity = DefaultEnergyUsage.WIRELESS_UNIVERSAL_GRID_CAPACITY;
         private GridTypes gridType = GridTypes.WIRELESS_GRID;
+        private boolean keepSearchText = true;
 
         @Override
         public long getEnergyCapacity() {
@@ -42,6 +43,11 @@ public class ConfigImpl implements ConfigData, Config {
         public void setGridType(final GridTypes gridType) {
             this.gridType = gridType;
             save();
+        }
+
+        @Override
+        public boolean isKeepSearchText() {
+            return this.keepSearchText;
         }
 
         private static void save() {

@@ -3,10 +3,10 @@ package com.ultramega.universalgrid.common.wirelessuniversalgrid;
 import com.ultramega.universalgrid.common.ContentIds;
 import com.ultramega.universalgrid.common.PlatformProxy;
 import com.ultramega.universalgrid.common.gui.view.GridTypes;
+import com.ultramega.universalgrid.common.interfaces.MixinKeepScreenOpen;
+import com.ultramega.universalgrid.common.interfaces.MixinUpdateSlot;
 import com.ultramega.universalgrid.common.packet.c2s.UseUniversalGridOnServerPacket;
-import com.ultramega.universalgrid.common.packet.s2c.SetCursorPosWindowPacket;
 import com.ultramega.universalgrid.common.packet.s2c.UseUniversalGridOnClientPacket;
-import com.ultramega.universalgrid.common.registry.DataComponents;
 
 import com.refinedmods.refinedstorage.api.network.energy.EnergyStorage;
 import com.refinedmods.refinedstorage.api.network.impl.energy.EnergyStorageImpl;
@@ -102,27 +102,25 @@ public class WirelessUniversalGridItem extends AbstractNetworkEnergyItem {
     }
 
     private void openGridType(final ServerPlayer serverPlayer, final ItemStack stack, final PlayerSlotReference playerSlotReference, final GridTypes gridType) {
-        switch (gridType) {
-            case WIRELESS_GRID ->
-                Items.INSTANCE.getWirelessGrid().use(serverPlayer, stack, playerSlotReference);
-            case WIRELESS_CRAFTING_GRID ->
-                com.refinedmods.refinedstorage.quartzarsenal.common.Items.INSTANCE.getWirelessCraftingGrid().use(serverPlayer, stack, playerSlotReference);
-            case WIRELESS_AUTOCRAFTING_MONITOR ->
-                Items.INSTANCE.getWirelessAutocraftingMonitor().use(serverPlayer, stack, playerSlotReference);
+        // The old menu gets replaced by the new one, so there's no need to close the screen in between
+        final MixinKeepScreenOpen screenKeeper = (MixinKeepScreenOpen) serverPlayer;
+        screenKeeper.universalgrid$setKeepScreenOpen(true);
+        try {
+            switch (gridType) {
+                case WIRELESS_GRID ->
+                    Items.INSTANCE.getWirelessGrid().use(serverPlayer, stack, playerSlotReference);
+                case WIRELESS_CRAFTING_GRID ->
+                    com.refinedmods.refinedstorage.quartzarsenal.common.Items.INSTANCE.getWirelessCraftingGrid().use(serverPlayer, stack, playerSlotReference);
+                case WIRELESS_AUTOCRAFTING_MONITOR ->
+                    Items.INSTANCE.getWirelessAutocraftingMonitor().use(serverPlayer, stack, playerSlotReference);
+            }
+        } finally {
+            screenKeeper.universalgrid$setKeepScreenOpen(false);
         }
 
-        // Read and apply cursor position
-        final WirelessUniversalGridState state = stack.get(DataComponents.INSTANCE.getWirelessUniversalGridState());
-        if (state == null) {
-            return;
+        // The autocrafting monitor doesn't sync its slot by itself, but the client needs it to display the tabs
+        if (serverPlayer.containerMenu instanceof MixinUpdateSlot updateSlot) {
+            updateSlot.universalgrid$sendUpdate();
         }
-        if (!state.applyCursorPos()) {
-            return;
-        }
-
-        com.refinedmods.refinedstorage.common.Platform.INSTANCE.sendPacketToClient(serverPlayer,
-            new SetCursorPosWindowPacket(state.cursorX(), state.cursorY()));
-
-        PlatformProxy.setWirelessUniversalGridState(stack, state.cursorX(), state.cursorY(), false);
     }
 }
