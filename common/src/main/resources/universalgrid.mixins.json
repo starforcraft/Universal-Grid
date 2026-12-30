@@ -9,6 +9,7 @@
     "MixinWirelessAutocraftingMonitorContainerMenu",
     "MixinWirelessAutocraftingMonitorExtendedMenuProvider",
     "MixinWirelessAutocraftingMonitorItem",
+    "MixinWirelessMenuStillValid",
     "AccessorRefinedStorageApiImpl",
     "InvokerRefinedStorageApiProxy",
     "MixinServerPlayer"
