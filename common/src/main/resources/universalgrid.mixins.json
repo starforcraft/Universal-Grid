@@ -3,12 +3,14 @@
   "minVersion": "0.8",
   "package": "com.ultramega.universalgrid.common.mixin",
   "compatibilityLevel": "JAVA_17",
+  "refmap": "universalgrid-fabric-refmap.json",
   "mixins": [
     "MixinAbstractAutocraftingMonitorContainerMenu",
     "MixinAbstractBaseContainerMenu",
     "MixinWirelessAutocraftingMonitorContainerMenu",
     "MixinWirelessAutocraftingMonitorExtendedMenuProvider",
     "MixinWirelessAutocraftingMonitorItem",
+    "MixinWirelessMenuStillValid",
     "AccessorRefinedStorageApiImpl",
     "InvokerRefinedStorageApiProxy"
   ],

@@ -95,7 +95,9 @@ public class WirelessUniversalGridItem extends AbstractNetworkEnergyItem {
 
     public void useGridCorrectly(final ServerPlayer serverPlayer, final Level level, final SlotReference slotReference, final GridTypes gridType) {
         if (level.getServer() != null) {
-            slotReference.resolve(serverPlayer).ifPresent(s -> this.openGridType(serverPlayer, s, slotReference, gridType));
+            slotReference.resolve(serverPlayer)
+                .filter(s -> s.getItem() instanceof WirelessUniversalGridItem)
+                .ifPresent(s -> this.openGridType(serverPlayer, s, slotReference, gridType));
         }
     }
 
