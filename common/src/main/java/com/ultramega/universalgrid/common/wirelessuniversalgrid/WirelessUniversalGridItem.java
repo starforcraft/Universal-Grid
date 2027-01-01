@@ -113,6 +113,8 @@ public class WirelessUniversalGridItem extends AbstractNetworkEnergyItem {
                     Items.INSTANCE.getWirelessGrid().use(serverPlayer, stack, playerSlotReference);
                 case WIRELESS_CRAFTING_GRID ->
                     com.refinedmods.refinedstorage.quartzarsenal.common.Items.INSTANCE.getWirelessCraftingGrid().use(serverPlayer, stack, playerSlotReference);
+                case WIRELESS_PATTERN_GRID ->
+                    com.refinedmods.refinedstorage.quartzarsenal.common.Items.INSTANCE.getWirelessPatternGrid().use(serverPlayer, stack, playerSlotReference);
                 case WIRELESS_AUTOCRAFTING_MONITOR ->
                     Items.INSTANCE.getWirelessAutocraftingMonitor().use(serverPlayer, stack, playerSlotReference);
             }

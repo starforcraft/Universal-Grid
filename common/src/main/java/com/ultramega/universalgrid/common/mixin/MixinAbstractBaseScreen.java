@@ -7,7 +7,6 @@ import com.ultramega.universalgrid.common.interfaces.MixinTabRenderer;
 import com.ultramega.universalgrid.common.registry.KeyMappings;
 
 import com.refinedmods.refinedstorage.common.Platform;
-import com.refinedmods.refinedstorage.common.support.AbstractBaseContainerMenu;
 import com.refinedmods.refinedstorage.common.support.AbstractBaseScreen;
 
 import java.util.List;
@@ -46,11 +45,13 @@ public abstract class MixinAbstractBaseScreen<T extends AbstractContainerMenu> e
     private static final Identifier UNSELECTED_TAB = createUniversalGridIdentifier("unselected_tab");
 
     @Unique
-    private static final int TAB_AMOUNT = 3;
+    private static final int TAB_AMOUNT = GridTypes.values().length;
     @Unique
     private static final int TAB_WIDTH = 32;
     @Unique
-    private static final int TAB_HEIGHT = 26;
+    private static final int TAB_HEIGHT = 23;
+    @Unique
+    private static final int TAB_ICON_Y = (TAB_HEIGHT - 16) / 2;
 
     public MixinAbstractBaseScreen(final T menu, final Inventory playerInventory, final Component title) {
         super(menu, playerInventory, title);
@@ -73,7 +74,7 @@ public abstract class MixinAbstractBaseScreen<T extends AbstractContainerMenu> e
                     final int y = this.universalgrid$getTabY(i);
 
                     graphics.blitSprite(GUI_TEXTURED, UNSELECTED_TAB, x, y, TAB_WIDTH, TAB_HEIGHT);
-                    graphics.item(gridType.getIcon(), x + 9, y + 5);
+                    graphics.item(gridType.getIcon(), x + 9, y + TAB_ICON_Y);
                 }
             } else {
                 final GridTypes selectedType = GridTypes.values()[selectedIndex];
@@ -81,7 +82,7 @@ public abstract class MixinAbstractBaseScreen<T extends AbstractContainerMenu> e
                 final int y = this.universalgrid$getTabY(selectedIndex);
 
                 graphics.blitSprite(GUI_TEXTURED, selectedIndex == TAB_AMOUNT - 1 ? SELECTED_TAB_BOTTOM : SELECTED_TAB, x, y, TAB_WIDTH, TAB_HEIGHT);
-                graphics.item(selectedType.getIcon(), x + 9, y + 5);
+                graphics.item(selectedType.getIcon(), x + 9, y + TAB_ICON_Y);
             }
         }
     }
@@ -143,7 +144,9 @@ public abstract class MixinAbstractBaseScreen<T extends AbstractContainerMenu> e
     private int universalgrid$getHoveringTab(final double mouseX, final double mouseY) {
         if (this.universalgrid$hasGridTabs()) {
             for (int i = 0; i < TAB_AMOUNT; i++) {
-                if (this.isHovering(this.universalgrid$getTabX() - this.leftPos + 3, this.universalgrid$getTabY(i) - this.topPos + 2, 24, 22, mouseX, mouseY)) {
+                final int x = this.universalgrid$getTabX() - this.leftPos;
+                final int y = this.universalgrid$getTabY(i) - this.topPos;
+                if (this.isHovering(x + 3, y + 2, 24, TAB_HEIGHT - 4, mouseX, mouseY)) {
                     return i;
                 }
             }
@@ -154,8 +157,7 @@ public abstract class MixinAbstractBaseScreen<T extends AbstractContainerMenu> e
 
     @Unique
     private boolean universalgrid$hasGridTabs() {
-        return this.getMenu() instanceof AbstractBaseContainerMenu containerMenu
-            && ClientUtils.isUniversalGrid(containerMenu, Minecraft.getInstance().player);
+        return ClientUtils.hasGridTabs(this);
     }
 
     @Unique

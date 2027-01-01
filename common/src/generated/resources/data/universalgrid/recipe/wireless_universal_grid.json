@@ -6,12 +6,13 @@
     "D": "minecraft:diamond",
     "F": "refinedstorage:wireless_autocrafting_monitor",
     "G": "refinedstorage:wireless_grid",
+    "P": "refinedstorage_quartz_arsenal:wireless_pattern_grid",
     "Q": "refinedstorage:quartz_enriched_iron"
   },
   "pattern": [
     "DFD",
-    "QGQ",
-    "DCD"
+    "CGP",
+    "DQD"
   ],
   "result": {
     "id": "universalgrid:wireless_universal_grid"

@@ -15,6 +15,8 @@ public enum GridTypes implements StringRepresentable {
         IdentifierUtil.createTranslation("block", "grid")),
     WIRELESS_CRAFTING_GRID(Items.CRAFTING_TABLE::getDefaultInstance,
         IdentifierUtil.createTranslation("block", "crafting_grid")),
+    WIRELESS_PATTERN_GRID(() -> com.refinedmods.refinedstorage.common.content.Items.INSTANCE.getPattern().getDefaultInstance(),
+        IdentifierUtil.createTranslation("block", "pattern_grid")),
     WIRELESS_AUTOCRAFTING_MONITOR(() -> com.refinedmods.refinedstorage.common.content.Items.INSTANCE.getAutocrafters().getFirst().get().getDefaultInstance(),
         IdentifierUtil.createTranslation("block", "autocrafting_monitor"));
 

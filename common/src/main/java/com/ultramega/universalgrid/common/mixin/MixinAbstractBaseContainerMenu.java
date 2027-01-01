@@ -9,6 +9,7 @@ import com.refinedmods.refinedstorage.common.api.support.slotreference.PlayerSlo
 import com.refinedmods.refinedstorage.common.autocrafting.monitor.WirelessAutocraftingMonitorContainerMenu;
 import com.refinedmods.refinedstorage.common.support.AbstractBaseContainerMenu;
 import com.refinedmods.refinedstorage.quartzarsenal.common.wirelesscraftinggrid.WirelessCraftingGridContainerMenu;
+import com.refinedmods.refinedstorage.quartzarsenal.common.wirelesspatterngrid.WirelessPatternGridContainerMenu;
 
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.inventory.AbstractContainerMenu;
@@ -47,6 +48,9 @@ public abstract class MixinAbstractBaseContainerMenu extends AbstractContainerMe
         final Object menu = this;
         if (menu instanceof WirelessCraftingGridContainerMenu) {
             return GridTypes.WIRELESS_CRAFTING_GRID;
+        }
+        if (menu instanceof WirelessPatternGridContainerMenu) {
+            return GridTypes.WIRELESS_PATTERN_GRID;
         }
         if (menu instanceof WirelessAutocraftingMonitorContainerMenu) {
             return GridTypes.WIRELESS_AUTOCRAFTING_MONITOR;

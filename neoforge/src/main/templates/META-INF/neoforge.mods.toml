@@ -18,11 +18,11 @@ config="universalgrid.mixins.json"
 [[dependencies.universalgrid]]
 modId = "refinedstorage_quartz_arsenal"
 type = "required"
-versionRange = "2.0.6"
+versionRange = "[2.1.0,)"
 side = "BOTH"
 
 [[dependencies.universalgrid]]
 modId = "refinedstorage"
 type = "required"
-versionRange = "[3.3.0,)"
+versionRange = "[3.7.0,)"
 side = "BOTH"
